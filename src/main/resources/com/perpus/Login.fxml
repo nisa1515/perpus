@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.perpus.LoginController"
+           stylesheets="@style.css"
+           styleClass="login-root"
+           prefWidth="400" prefHeight="460">
+
+    <VBox alignment="CENTER" spacing="20" maxWidth="320">
+
+        <!-- Logo & Title -->
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="📚" style="-fx-font-size:48;"/>
+            <Label text="SISTEM PERPUSTAKAAN" styleClass="login-title"/>
+            <Label text="Silakan login untuk melanjutkan" styleClass="login-subtitle"/>
+        </VBox>
+
+        <!-- Card -->
+        <VBox styleClass="login-card" spacing="14">
+            <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+
+            <VBox spacing="6">
+                <Label text="Username" style="-fx-text-fill:#555;-fx-font-weight:bold;-fx-font-size:12;"/>
+                <TextField fx:id="tfUser" promptText="Masukkan username" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" style="-fx-text-fill:#555;-fx-font-weight:bold;-fx-font-size:12;"/>
+                <PasswordField fx:id="tfPass" promptText="Masukkan password" maxWidth="Infinity"/>
+            </VBox>
+
+            <Button text="LOGIN" onAction="#doLogin" maxWidth="Infinity"
+                    styleClass="btn-primary"
+                    style="-fx-font-size:14;-fx-padding:11;"/>
+
+            <Label fx:id="lblMsg" styleClass="lbl-error" maxWidth="Infinity" alignment="CENTER"/>
+        </VBox>
+
+    </VBox>
+</StackPane>

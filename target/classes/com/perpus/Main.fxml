@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.perpus.MainController"
+            stylesheets="@style.css">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="📚 Sistem Perpustakaan" styleClass="top-bar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="top-bar-user"/>
+        </HBox>
+    </top>
+
+    <!-- BODY: SIDEBAR + CONTENT -->
+    <center>
+        <HBox>
+
+            <!-- ===== SIDEBAR ===== -->
+            <VBox styleClass="sidebar" spacing="4" prefWidth="210">
+                <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+
+                <Label text="MENU UTAMA" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnNavBuku"       text="📖  Data Buku"    onAction="#showBuku"       maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button fx:id="btnNavAnggota"    text="👤  Anggota"      onAction="#showAnggota"    maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button fx:id="btnNavPeminjaman" text="📋  Peminjaman"   onAction="#showPeminjaman" maxWidth="Infinity" styleClass="sidebar-btn"/>
+
+                <Separator style="-fx-padding:8 0;"/>
+
+                <Label text="MASTER DATA" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnNavKategori"  text="🏷  Kategori Buku" onAction="#showKategori"  maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button fx:id="btnNavRak"       text="🗄  Manajemen Rak" onAction="#showRak"       maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button fx:id="btnNavDenda"     text="💰  Manajemen Denda" onAction="#showDenda"   maxWidth="Infinity" styleClass="sidebar-btn"/>
+
+                <Separator style="-fx-padding:8 0;"/>
+
+                <Label text="LAPORAN" styleClass="sidebar-section-label"/>
+                <Button text="📖  Lap. Buku"     onAction="#laporanBuku"       maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button text="👤  Lap. Anggota"  onAction="#laporanAnggota"    maxWidth="Infinity" styleClass="sidebar-btn"/>
+                <Button text="📋  Lap. Pinjaman" onAction="#laporanPeminjaman" maxWidth="Infinity" styleClass="sidebar-btn"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="⚠ Aktifkan XAMPP untuk laporan browser" styleClass="sidebar-hint" wrapText="true"/>
+            </VBox>
+
+            <!-- ===== MAIN CONTENT ===== -->
+            <StackPane HBox.hgrow="ALWAYS">
+
+                <!-- =================== PAGE: BUKU =================== -->
+                <VBox fx:id="pageBuku" spacing="10" visible="true" managed="true">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="📖  Data Buku" styleClass="page-title"/>
+                    <VBox styleClass="form-panel" spacing="10">
+                        <Label text="Form Data Buku" styleClass="section-label"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfKodeBuku"  promptText="Kode Buku"  prefWidth="105"/>
+                            <TextField fx:id="tfJudul"     promptText="Judul Buku" prefWidth="190" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="tfPengarang" promptText="Pengarang"  prefWidth="130"/>
+                            <TextField fx:id="tfPenerbit"  promptText="Penerbit"   prefWidth="110"/>
+                            <TextField fx:id="tfTahun"     promptText="Tahun"      prefWidth="65"/>
+                            <TextField fx:id="tfStokBuku"  promptText="Stok"       prefWidth="55"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="cbKatBuku" promptText="Kategori" prefWidth="180"/>
+                            <ComboBox fx:id="cbRak"     promptText="Pilih Rak (Kapasitas tersedia)" prefWidth="270"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="💾 Simpan" onAction="#saveBuku"   styleClass="btn-primary"/>
+                            <Button text="🗑 Hapus"  onAction="#deleteBuku" styleClass="btn-secondary"/>
+                            <Button text="✖ Batal"  onAction="#clearBukuForm2" styleClass="btn-outline"/>
+                        </HBox>
+                    </VBox>
+                    <TableView fx:id="tblBuku" onMouseClicked="#selectBuku" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- =================== PAGE: ANGGOTA =================== -->
+                <VBox fx:id="pageAnggota" spacing="10" visible="false" managed="false">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="👤  Data Anggota" styleClass="page-title"/>
+                    <VBox styleClass="form-panel" spacing="10">
+                        <Label text="Form Data Anggota" styleClass="section-label"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfKodeAnggota" promptText="Kode Anggota" prefWidth="130"/>
+                            <TextField fx:id="tfNamaAnggota" promptText="Nama Lengkap" prefWidth="220" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="tfAlamat"      promptText="Alamat"       prefWidth="230"/>
+                            <TextField fx:id="tfTelp"        promptText="No. Telp"     prefWidth="130"/>
+                            <Button text="💾 Simpan" onAction="#saveAnggota"   styleClass="btn-primary"/>
+                            <Button text="🗑 Hapus"  onAction="#deleteAnggota" styleClass="btn-secondary"/>
+                            <Button text="✖ Batal"  onAction="#clearAnggotaForm2" styleClass="btn-outline"/>
+                        </HBox>
+                    </VBox>
+                    <TableView fx:id="tblAnggota" onMouseClicked="#selectAnggota" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- =================== PAGE: PEMINJAMAN =================== -->
+                <VBox fx:id="pagePeminjaman" spacing="10" visible="false" managed="false">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="📋  Peminjaman Buku" styleClass="page-title"/>
+                    <HBox spacing="14" VBox.vgrow="ALWAYS">
+                        <VBox spacing="12" prefWidth="300" styleClass="form-panel">
+                            <Label text="Form Peminjaman" styleClass="section-label"/>
+                            <VBox spacing="4">
+                                <Label text="Anggota" styleClass="field-label"/>
+                                <ComboBox fx:id="cbAnggota" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Buku" styleClass="field-label"/>
+                                <ComboBox fx:id="cbBuku" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Tanggal Kembali (YYYY-MM-DD)" styleClass="field-label"/>
+                                <TextField fx:id="tfTglKembali" maxWidth="Infinity"/>
+                            </VBox>
+                            <Button text="📤  Pinjam Buku"     onAction="#pinjamBuku"     maxWidth="Infinity" styleClass="btn-primary" style="-fx-padding:10;"/>
+                            <Button text="📥  Kembalikan Buku" onAction="#kembalikanBuku" maxWidth="Infinity" styleClass="btn-success" style="-fx-padding:10;"/>
+                            <Label text="Pilih baris di tabel lalu klik Kembalikan" styleClass="laporan-hint" wrapText="true"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="8">
+                            <Label text="📋  Daftar Peminjaman" styleClass="section-label"/>
+                            <TableView fx:id="tblPinjam" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- =================== PAGE: KATEGORI =================== -->
+                <VBox fx:id="pageKategori" spacing="10" visible="false" managed="false">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="🏷  Kategori Buku" styleClass="page-title"/>
+                    <VBox styleClass="form-panel" spacing="10">
+                        <Label text="Form Kategori" styleClass="section-label"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfNamaKategori" promptText="Nama Kategori" prefWidth="400" HBox.hgrow="ALWAYS"/>
+                            <Button text="💾 Simpan" onAction="#saveKategori"   styleClass="btn-primary"/>
+                            <Button text="🗑 Hapus"  onAction="#deleteKategori" styleClass="btn-secondary"/>
+                            <Button text="✖ Batal"  onAction="#clearKategoriForm" styleClass="btn-outline"/>
+                        </HBox>
+                        <Label fx:id="lblKategoriInfo" styleClass="info-label" wrapText="true"/>
+                    </VBox>
+                    <TableView fx:id="tblKategori" onMouseClicked="#selectKategori" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- =================== PAGE: RAK =================== -->
+                <VBox fx:id="pageRak" spacing="10" visible="false" managed="false">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="🗄  Manajemen Rak" styleClass="page-title"/>
+                    <VBox styleClass="form-panel" spacing="10">
+                        <Label text="Form Rak" styleClass="section-label"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfKodeRak"     promptText="Kode Rak (unik)"   prefWidth="140"/>
+                            <TextField fx:id="tfLokasiRak"   promptText="Lokasi / Nama Rak" prefWidth="200" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="tfKapasitasRak" promptText="Kapasitas (maks buku)" prefWidth="170"/>
+                            <Button text="💾 Simpan" onAction="#saveRak"   styleClass="btn-primary"/>
+                            <Button text="🗑 Hapus"  onAction="#deleteRak" styleClass="btn-secondary"/>
+                            <Button text="✖ Batal"  onAction="#clearRakForm" styleClass="btn-outline"/>
+                        </HBox>
+                        <Label fx:id="lblRakInfo" styleClass="info-label" wrapText="true"/>
+                    </VBox>
+                    <TableView fx:id="tblRak" onMouseClicked="#selectRak" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- =================== PAGE: DENDA =================== -->
+                <VBox fx:id="pageDenda" spacing="10" visible="false" managed="false">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label text="💰  Manajemen Denda" styleClass="page-title"/>
+                    <HBox spacing="14" VBox.vgrow="ALWAYS">
+                        <VBox spacing="12" prefWidth="320" styleClass="form-panel">
+                            <Label text="Form Denda" styleClass="section-label"/>
+                            <VBox spacing="4">
+                                <Label text="ID Peminjaman" styleClass="field-label"/>
+                                <TextField fx:id="tfDendaIdPinjam" promptText="Pilih dari tabel →" editable="false" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Anggota - Buku" styleClass="field-label"/>
+                                <TextField fx:id="tfDendaInfo" promptText="-" editable="false" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Jumlah Hari Terlambat" styleClass="field-label"/>
+                                <TextField fx:id="tfDendaHari" promptText="Jumlah hari" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Total Denda (Rp)" styleClass="field-label"/>
+                                <TextField fx:id="tfDendaTotal" promptText="Nominal denda" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Status Pembayaran" styleClass="field-label"/>
+                                <ComboBox fx:id="cbStatusBayar" maxWidth="Infinity" promptText="Pilih status"/>
+                            </VBox>
+                            <HBox spacing="8">
+                                <Button text="💾 Simpan" onAction="#saveDenda" styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                <Button text="🗑 Hapus" onAction="#deleteDenda" styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <Button text="✅ Tandai Lunas" onAction="#bayarDenda" maxWidth="Infinity" styleClass="btn-success"/>
+                            <Button text="✖ Batal / Reset" onAction="#clearDendaForm" maxWidth="Infinity" styleClass="btn-outline"/>
+                            <Label fx:id="lblDendaInfo" styleClass="info-label" wrapText="true"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="8">
+                            <Label text="📋  Daftar Denda" styleClass="section-label"/>
+                            <TableView fx:id="tblDenda" onMouseClicked="#selectDenda" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </StackPane>
+        </HBox>
+    </center>
+
+</BorderPane>
