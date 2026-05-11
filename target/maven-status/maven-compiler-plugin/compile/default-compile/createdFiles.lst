@@ -1,4 +1,12 @@
-com\perpus\MainController.class
-com\perpus\LoginController.class
+com\perpus\AnggotaView.class
+com\perpus\PeminjamanView.class
+com\perpus\ViewHelper.class
+com\perpus\LaporanView.class
+com\perpus\MainView.class
+com\perpus\RakView.class
 com\perpus\DB.class
+com\perpus\BukuView.class
+com\perpus\KategoriView.class
+com\perpus\LoginView.class
 com\perpus\MainApp.class
+com\perpus\DendaView.class
